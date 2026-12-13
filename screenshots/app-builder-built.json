@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Report · Pentledger",
+      "hasCanvas": false,
+      "bodyTextLen": 1845,
+      "bodyTextHash": "4e40b878f76eb99ca943f2a58a8b03b3f28cf72b49f9aeb95c4b4144dbaeefdd",
+      "bodyTextPrefix": "Skip to content Pentledger Report Findings Calculator Tracker Me",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Report · Pentledger",
+      "hasCanvas": false,
+      "bodyTextLen": 1792,
+      "bodyTextHash": "0cc4d1fc2c5ee72e13d9d60b4968f5d12c122db09d1987ef7501e9fade21f3ad",
+      "bodyTextPrefix": "Skip to content Pentledger Portfolio project · Fictional lab dat",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. Custom cards are the default for games of every kind (DOM board/word games included), whimsical apps, creative tools, and brand-forward pages — only plain utilities (converters, CRUD trackers, admin dashboards) keep the placeholder. If this app is not a plain utility, finish the brand-asset pass per /workspace/.grok/skills/og/SKILL.md."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

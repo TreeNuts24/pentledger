@@ -1,0 +1,15 @@
+node_modules
+dist
+.output
+.vercel
+coverage
+playwright-report
+test-results
+src/routeTree.gen.ts
+package-lock.json
+src/lib/cvss40/lookup.ts
+.grok
+attachments
+artifacts
+screenshots
+migrations
