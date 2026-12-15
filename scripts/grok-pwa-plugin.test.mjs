@@ -295,10 +295,7 @@ test("emits og:image for a public host and prefers a custom card", () => {
     host: "pentledger.zighresume.com",
     site: { title: "Wild Race" },
   });
-  assert.match(
-    selfHosted,
-    /property="og:image" content="https:\/\/pentledger\.zighresume\.com\/og\.jpg"/,
-  );
+  assert.match(selfHosted, /property="og:image" content="https:\/\/pentledger\.zighresume\.com\/og\.jpg"/);
   assert.doesNotMatch(selfHosted, /og\.grok\.me/);
   assert.match(selfHosted, /property="og:image:width" content="1200"/);
 
@@ -317,10 +314,7 @@ test("self-hosted og:image ignores site.color", () => {
     host: "pentledger.zighresume.com",
     site: { title: "Wild Race", color: "#FF4D2E" },
   });
-  assert.match(
-    themed,
-    /property="og:image" content="https:\/\/pentledger\.zighresume\.com\/og\.jpg"/,
-  );
+  assert.match(themed, /property="og:image" content="https:\/\/pentledger\.zighresume\.com\/og\.jpg"/);
   assert.doesNotMatch(themed, /color=/);
 
   const invalid = injectGrokPwaHead("<html><head></head></html>", {
