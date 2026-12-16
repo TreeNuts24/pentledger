@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const allowScript = new Set(["src/lib/engine.test.ts", "src/lib/gaps.test.ts", "src/lib/markdown-safe.ts"]);
@@ -31,6 +31,8 @@ if (existsSync(join(root, "README.md"))) files.push(join(root, "README.md"));
 const hits: string[] = [];
 for (const file of files) {
   const rel = relative(root, file);
+  // Skip only the repo-root docs/prompts/ folder: prompt docs quote the patterns on purpose.
+  if (rel.split(sep).join("/").startsWith("docs/prompts/")) continue;
   const text = readFileSync(file, "utf8");
   for (const pattern of patterns) {
     if (pattern.name === "script-tag" && allowScript.has(rel)) continue;

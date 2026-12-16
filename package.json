@@ -7,27 +7,23 @@
     "nf3": "0.3.17"
   },
   "scripts": {
-    "dev": "node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 8080",
-    "build": "node scripts/with-app-env.mjs vite build && npm run db:migrate",
-    "db:migrate": "node scripts/migrate.mjs",
-    "build:dev": "node scripts/with-app-env.mjs vite build --mode development",
-    "preview": "node scripts/with-app-env.mjs vite preview",
-    "preview:restart": "node scripts/preview.mjs restart",
-    "preview:stop": "node scripts/preview.mjs stop",
+    "dev": "vite dev --host 127.0.0.1 --port 8080",
+    "build": "vite build && node scripts/check-no-grok.mjs",
+    "build:dev": "vite build --mode development",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check:auth": "node scripts/check-auth-invariant.mjs",
-    "test": "node --test 'scripts/**/*.test.mjs' && node --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/preview-path-prefix.test.ts",
-    "format:check": "prettier --check src e2e scripts server public docs README.md AGENTS.md AGENTS.project.md package.json eslint.config.mjs playwright.config.ts vitest.config.ts tsconfig.json vercel.json vite.config.ts",
+    "test": "node --test 'scripts/**/*.test.mjs'",
+    "format:check": "prettier --check src e2e scripts public docs README.md AGENTS.md AGENTS.project.md package.json eslint.config.mjs playwright.config.ts vitest.config.ts tsconfig.json vercel.json vite.config.ts",
     "test:e2e": "playwright test e2e/app.spec.ts",
     "test:a11y": "playwright test e2e/a11y.spec.ts",
     "privacy:scan": "node --experimental-strip-types scripts/privacy-scan.ts",
     "ethics:scan": "node --experimental-strip-types scripts/ethics-scan.ts",
     "qa": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run privacy:scan && npm run ethics:scan && npm run build",
     "lint": "eslint .",
-    "format": "prettier --write src e2e scripts server public docs README.md AGENTS.md AGENTS.project.md package.json eslint.config.mjs playwright.config.ts vitest.config.ts tsconfig.json vercel.json vite.config.ts"
+    "format": "prettier --write src e2e scripts public docs README.md AGENTS.md AGENTS.project.md package.json eslint.config.mjs playwright.config.ts vitest.config.ts tsconfig.json vercel.json vite.config.ts",
+    "check:no-grok": "node scripts/check-no-grok.mjs"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.5.4",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@hookform/resolvers": "^5.7.0",
@@ -59,17 +55,13 @@
     "@tanstack/react-table": "^8.21.0",
     "@tanstack/router-plugin": "^1.168.0",
     "@vitejs/plugin-react": "^5.2.0",
-    "better-auth": "~1.6.30",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.0.0",
-    "jose": "6.2.9",
-    "kysely": "^0.28.5",
     "lightningcss": "^1.28.0",
     "lucide-react": "^0.510.0",
     "nitro": "3.0.260610-beta",
-    "pg": "^8.16.3",
     "react": "^19.2.0",
     "react-day-picker": "^9.14.0",
     "react-dom": "^19.2.0",
@@ -89,7 +81,6 @@
   "devDependencies": {
     "@eslint/js": "^9.20.0",
     "@types/node": "^22.16.5",
-    "@types/pg": "^8.11.10",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.20.0",
@@ -100,6 +91,7 @@
     "globals": "^15.15.0",
     "playwright": "^1.62.0",
     "prettier": "^3.4.0",
-    "typescript-eslint": "^8.56.1"
+    "typescript-eslint": "^8.56.1",
+    "vitest": "^5.1.2"
   }
 }
