@@ -348,7 +348,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             Resume
           </a>
-          <a className="tap inline-flex items-center underline" href="mailto:zghaykub@gmail.com">
+          <a className="tap inline-flex items-center underline" href="mailto:zighsecdev@gmail.com">
             Contact
           </a>
         </div>
